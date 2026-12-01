@@ -28,8 +28,8 @@ jobs:
         # prebuilt by REGLINUX_SCUMMVM_CPU, so the target below is just a
         # convenient board to build that CPU on, and every other board sharing
         # the CPU takes the same tarball. Keep this list in step with
-        # scripts/linux/prebuild/prebuild-scummvms.sh in REG-WIP and with the
-        # CPU table in reglinux-scummvm.mk.
+        # package/system/prebuilt-builders.txt in REG-WIP
+        # (prebuild.sh --check verifies it).
         #
         # 32-bit CPUs are present, unlike MAME: nothing gates this prebuilt on
         # BR2_ARCH_IS_64, so they all look for a tarball.
@@ -40,7 +40,7 @@ jobs:
           - target: bcm2835
             cpu: arm1176jzf_s
           # also covers cha, h3, mini, rk3128
-          - target: bcm2836
+          - target: h3
             cpu: cortex_a7
           # also covers de10nano
           - target: s812
@@ -55,8 +55,9 @@ jobs:
           # also covers bcm2837, h700, rk3328, s905, s905gen2, sun50i
           - target: h616
             cpu: cortex_a53
-          # also covers odroidc5, s905gen3, t527
-          - target: rk3568
+          # builder = prebuilt-builders.txt in REG-WIP: the oldest GCC of
+          # the flavour (s905gen3 is GCC 14; rk3568 is GCC 16)
+          - target: s905gen3
             cpu: cortex_a55
           - target: l4t
             cpu: cortex_a57
@@ -68,7 +69,8 @@ jobs:
           # also covers a3gen2, sm6115
           - target: s922x
             cpu: cortex_a73_a53
-          - target: sdm845
+          # sdm845 is GCC 16, ums512 GCC 14 like the other a75_a55 boards
+          - target: ums512
             cpu: cortex_a75_a55
           - target: bcm2712
             cpu: cortex_a76
